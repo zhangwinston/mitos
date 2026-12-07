@@ -291,6 +291,12 @@ where
     {
         self.terminal.backend_mut().claim()?;
 
+        // The kitty-graphics probe sent by `Picker::from_query_stdio` is an APC
+        // sequence (`ESC _ Gi=31,... ESC \`), which conhost/ConPTY does not
+        // parse: the payload leaks onto the screen as literal text before the
+        // UI draws. No Windows terminal implements the kitty protocol either,
+        // so the probe can never succeed there - skip it entirely.
+        #[cfg(not(windows))]
         if self.terminal_input.is_some() {
             self.image_picker = ratatui_image::picker::Picker::from_query_stdio()
                 .map_err(|err| {
