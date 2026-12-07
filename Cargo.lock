@@ -4825,7 +4825,7 @@ dependencies = [
  "lsp",
  "nucleo",
  "open",
- "parking_lot",
+ "parking_lot 0.12.5",
  "pulldown-cmark",
  "ratatui-image",
  "same-file",
