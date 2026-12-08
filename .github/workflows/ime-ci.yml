@@ -416,6 +416,10 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: bins-x86_64-linux
+          # With `name:` the artifact extracts into `path` directly (no
+          # artifact-named subdirectory is created), and the release script
+          # expects a bins-<platform>/ directory.
+          path: bins-x86_64-linux
 
       - name: Package, changelog, and tag
         shell: bash
@@ -453,6 +457,10 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: bins-aarch64-macos
+          # With `name:` the artifact extracts into `path` directly (no
+          # artifact-named subdirectory is created), and the release script
+          # expects a bins-<platform>/ directory.
+          path: bins-aarch64-macos
 
       - name: Package, changelog, and tag
         shell: bash
@@ -490,6 +498,10 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: bins-x86_64-windows
+          # With `name:` the artifact extracts into `path` directly (no
+          # artifact-named subdirectory is created), and the release script
+          # expects a bins-<platform>/ directory.
+          path: bins-x86_64-windows
 
       - name: Package, changelog, and tag
         shell: bash
